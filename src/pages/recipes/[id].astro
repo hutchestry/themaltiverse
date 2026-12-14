@@ -13,12 +13,13 @@ const { data } = recipe;
 const { Content } = await render(recipe);
 
 const stats = [
-  ['Batch', `${data.batchGallons} gal`],
-  ['Boil', `${data.boilMinutes} min`],
-  ['OG', gravity(data.og)],
-  ['FG', gravity(data.fg)],
+  ['Batch', data.batchGallons && `${data.batchGallons} gal`],
+  ['Boil', data.boilMinutes && `${data.boilMinutes} min`],
+  ['OG', data.og && gravity(data.og)],
+  ['FG', data.fg && gravity(data.fg)],
   ['ABV', data.abv && `${data.abv}%`],
   ['IBU', data.ibu],
+  ['SRM', data.srm],
   ['Efficiency', data.efficiency && `${data.efficiency}%`],
 ].filter(([, value]) => value !== undefined);
 
@@ -26,32 +27,49 @@ const detail = (i: (typeof data.ingredients)[number]) =>
   [
     i.srm !== undefined && `${i.srm} SRM`,
     i.alphaAcid !== undefined && `${i.alphaAcid}% AA`,
+    i.use,
     i.boilMinutes !== undefined && `boil ${i.boilMinutes} min`,
+    i.note,
   ]
     .filter(Boolean)
     .join(', ');
+
+const heading = 'mt-10 mb-3 text-2xl font-semibold';
 ---
 
 <Base title={data.title}>
-  <h1>{data.title}</h1>
-  <p class="muted">{data.style}, {data.method}, brewed {formatDate(data.brewedOn)}</p>
+  <h1 class="text-3xl font-bold sm:text-4xl">{data.title}</h1>
+  <p class="mt-2 text-muted">
+    {data.style}, {data.method}{data.brewedOn && `, brewed ${formatDate(data.brewedOn)}`}
+  </p>
+  {
+    data.source && (
+      <p class="mt-2 text-muted">
+        Source: {data.source.url ? <a href={data.source.url} class="text-accent underline underline-offset-4">{data.source.name}</a> : data.source.name}
+      </p>
+    )
+  }
 
-  <dl>
-    {stats.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-4 rounded-lg border-3 border-line bg-surface px-5 py-4">
+    {stats.map(([label, value]) => <div><dt class="text-sm text-muted">{label}</dt><dd class="font-semibold">{value}</dd></div>)}
   </dl>
 
-  <h2>Ingredients</h2>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>Amount</th><th>Ingredient</th><th>Type</th><th>Details</th></tr></thead>
+  <h2 class={heading}>Ingredients</h2>
+  <div class="overflow-x-auto rounded-lg border-3 border-line bg-surface">
+    <table class="w-full text-left [&_td]:px-4 [&_td]:py-2.5 [&_th]:px-4 [&_th]:py-2.5">
+      <thead class="text-sm text-muted"><tr><th>Amount</th><th>Ingredient</th><th class="max-sm:hidden">Type</th><th class="max-sm:hidden">Details</th></tr></thead>
       <tbody>
         {
           data.ingredients.map((i) => (
-            <tr>
-              <td>{i.amount} {i.unit}</td>
-              <td>{i.name}</td>
-              <td>{i.kind}</td>
-              <td>{detail(i)}</td>
+            <tr class="border-t border-line align-top">
+              <td class="whitespace-nowrap tabular-nums">{i.amount} {i.unit}</td>
+              <td>
+                {i.name}
+                {/* Phones have no room for a details column, so show them under the name. */}
+                <span class="block text-sm text-muted sm:hidden">{detail(i)}</span>
+              </td>
+              <td class="max-sm:hidden">{i.kind}</td>
+              <td class="max-sm:hidden">{detail(i)}</td>
             </tr>
           ))
         }
@@ -59,17 +77,31 @@ const detail = (i: (typeof data.ingredients)[number]) =>
     </table>
   </div>
 
-  <h2>Mash</h2>
-  <ul>{data.mash.map((s) => <li>{s.tempF}°F for {s.minutes} minutes</li>)}</ul>
+  <h2 class={heading}>Mash</h2>
+  <ul class="list-disc pl-5">{data.mash.map((s) => <li>{s.tempF}°F{s.minutes !== undefined && ` for ${s.minutes} minutes`}</li>)}</ul>
 
-  <h2>Fermentation</h2>
-  <ul>
-    {
-      data.fermentation.map((s) => (
-        <li>{s.stage}: {s.days !== undefined && `${s.days} days at `}{s.tempF}°F</li>
-      ))
-    }
-  </ul>
+  {
+    data.fermentation.length > 0 && (
+      <>
+        <h2 class={heading}>Fermentation</h2>
+        <ul class="list-disc pl-5">
+          {data.fermentation.map((s) => (
+            <li>
+              {s.stage}:{' '}
+              {[
+                s.days !== undefined && `${s.days} ${s.days === 1 ? 'day' : 'days'}`,
+                s.tempF !== undefined && `${s.tempF}°F`,
+              ]
+                .filter(Boolean)
+                .join(' at ')}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
 
-  <Content />
+  <div class="prose mt-10 max-w-prose prose-headings:mb-3 prose-headings:font-semibold prose-table:block prose-table:overflow-x-auto">
+    <Content />
+  </div>
 </Base>

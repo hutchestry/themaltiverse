@@ -1,0 +1,37 @@
+---
+title: TrimTab Mosaic Singularity IPA
+style: IPA
+source: { name: "TrimTab Brewing Co., February 17, 2019" }
+method: all-grain
+batchGallons: 5
+boilMinutes: 60
+efficiency: 72
+og: 1.067
+fg: 1.020
+abv: 6.2
+ibu: 12
+ingredients:
+  - { name: Maris Otter, kind: grain, amount: 5.5, unit: lb }
+  - { name: Flaked oats, kind: grain, amount: 2.75, unit: lb }
+  - { name: Pilsner malt, kind: grain, amount: 1.75, unit: lb }
+  - { name: Malted oats, kind: grain, amount: 1.25, unit: lb }
+  - { name: Munich malt, kind: grain, amount: 8, unit: oz }
+  - { name: Carapils, kind: grain, amount: 8, unit: oz }
+  - { name: Milk sugar (lactose), kind: sugar, amount: 6, unit: oz, boilMinutes: 10 }
+  - { name: Mosaic, kind: hop, amount: 0.34, unit: oz, alphaAcid: 12.6, boilMinutes: 15 }
+  - { name: Mosaic, kind: hop, amount: 2, unit: oz, alphaAcid: 12.6, use: whirlpool }
+  - { name: Mosaic, kind: hop, amount: 5.3, unit: oz, alphaAcid: 12.6, use: dry hop, note: in two equal additions }
+  - { name: Wyeast 1318 London Ale III, kind: yeast }
+mash:
+  - { tempF: 154, minutes: 40 }
+  - { tempF: 162, minutes: 10 }
+  - { tempF: 171 }
+fermentation:
+  - { stage: Primary, tempF: 66 }
+---
+
+## Brew day
+
+- Take the kettle off the heat to stir in the lactose, then return it to a boil for the last 10 minutes.
+- Chill to about 64°F, aerate and pitch.
+- Add half the dry hops at about 1.048 and the other half at about 1.024.

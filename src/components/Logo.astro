@@ -1,0 +1,40 @@
+---
+// Not used at the moment; kept for later.
+// The "M" is traced from Germania One, on a 21-tooth bottle cap.
+// Every version draws in the current text color.
+interface Props {
+  /** "solid" cuts the M out of a filled cap; "outline" draws the M inside a
+   *  line-drawn cap; "letter" is the M alone. */
+  variant?: 'solid' | 'outline' | 'letter';
+  class?: string;
+}
+const { variant = 'solid', class: className } = Astro.props;
+
+const cap =
+  'M43.29 5.5Q50 -4 56.71 5.5Q65.92 -1.6 69.52 9.46Q80.42 5.38 80.61 17.01Q92.22 16.33 88.97 27.5Q100.27 30.27 93.87 39.99Q103.85 45.96 94.87 53.36Q102.65 62.02 91.89 66.44Q96.77 77 85.18 78.06Q86.73 89.58 75.35 87.18Q73.43 98.65 63.26 93Q58.05 103.4 50 95Q41.95 103.4 36.74 93Q26.57 98.65 24.65 87.18Q13.27 89.58 14.82 78.06Q3.23 77 8.11 66.44Q-2.65 62.02 5.13 53.36Q-3.85 45.96 6.13 39.99Q-0.27 30.27 11.03 27.5Q7.78 16.33 19.39 17.01Q19.58 5.38 30.48 9.46Q34.08 -1.6 43.29 5.5Z';
+const letter =
+  'M57.38 76L47.30 76L47.30 38.83Q47.30 37.58 46.82 36.74Q46.35 35.90 45.25 34.81Q44.16 33.71 43.50 33.71Q42.04 33.71 39.63 36.63Q39.85 38.46 39.85 40.51L39.85 76L29.77 76L29.77 44.74Q29.77 38.53 28.93 36.05Q28.09 33.57 25.39 30.13L34.15 24Q36.49 25.68 37.51 28.02Q42.77 24 44.96 24Q47.15 24 53.21 29.62Q59.28 24 61.76 24Q63.58 24 68 27.83Q72.42 31.67 73.52 33.24Q74.61 34.81 74.61 37.37L74.61 76L64.53 76L64.53 38.83Q64.53 37.44 64.02 36.67Q63.51 35.90 62.31 34.81Q61.10 33.71 60.19 33.71Q59.28 33.71 57.30 36.12Q57.38 36.49 57.38 37.37';
+---
+
+{
+  variant === 'solid' && (
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" class={className}>
+      <path fill-rule="evenodd" d={`${cap} ${letter}`} />
+    </svg>
+  )
+}
+{
+  variant === 'outline' && (
+    <svg viewBox="-2 -2 104 104" fill="currentColor" aria-hidden="true" class={className}>
+      <path d={cap} fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+      <path d={letter} />
+    </svg>
+  )
+}
+{
+  variant === 'letter' && (
+    <svg viewBox="24 24 52 52" fill="currentColor" aria-hidden="true" class={className}>
+      <path d={letter} />
+    </svg>
+  )
+}

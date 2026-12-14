@@ -4,12 +4,7 @@
 node_modules/
 logs/
 
-# Hugo
-/public/
-/resources/_gen/
-hugo.exe
-hugo.linux
-hugo.darwin
+# Build output
 dist
 tmp
 

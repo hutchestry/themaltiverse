@@ -6,11 +6,14 @@ const ingredient = z.object({
   name: z.string(),
   kind: z.enum(['grain', 'sugar', 'hop', 'yeast', 'other']),
   amount: z.number().positive().optional(),
-  unit: z.enum(['lb', 'oz', 'g', 'pkg']).optional(),
+  unit: z.enum(['lb', 'oz', 'g', 'pkg', 'tsp', 'tab']).optional(),
   srm: z.number().optional(),
   alphaAcid: z.number().optional(),
   // Minutes left in the boil when this goes in.
   boilMinutes: z.number().optional(),
+  // For anything added outside the timed boil.
+  use: z.enum(['first wort', 'flameout', 'whirlpool', 'dry hop', 'fermenter']).optional(),
+  note: z.string().optional(),
 });
 
 const recipes = defineCollection({
@@ -18,20 +21,29 @@ const recipes = defineCollection({
   schema: z.object({
     title: z.string(),
     style: z.string(),
-    brewedOn: z.coerce.date(),
+    // Optional fields are left out when the original notes don't record them.
+    brewedOn: z.coerce.date().optional(),
+    source: z.object({ name: z.string(), url: z.url().optional() }).optional(),
     method: z.enum(['all-grain', 'extract', 'partial-mash']),
-    batchGallons: z.number().positive(),
-    boilMinutes: z.number(),
+    batchGallons: z.number().positive().optional(),
+    boilMinutes: z.number().optional(),
     efficiency: z.number().optional(),
-    og: z.number(),
-    fg: z.number(),
+    og: z.number().optional(),
+    fg: z.number().optional(),
     abv: z.number().optional(),
     ibu: z.number().optional(),
+    srm: z.number().optional(),
     ingredients: z.array(ingredient),
-    mash: z.array(z.object({ tempF: z.number(), minutes: z.number() })),
-    fermentation: z.array(
-      z.object({ stage: z.string(), days: z.number().optional(), tempF: z.number() }),
-    ),
+    mash: z.array(z.object({ tempF: z.number(), minutes: z.number().optional() })),
+    fermentation: z
+      .array(
+        z.object({
+          stage: z.string(),
+          days: z.number().optional(),
+          tempF: z.number().optional(),
+        }),
+      )
+      .default([]),
   }),
 });
 

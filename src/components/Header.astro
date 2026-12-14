@@ -1,0 +1,103 @@
+---
+import { url } from '../lib/format';
+
+const links = [
+  { label: 'Recipes', href: url('recipes/') },
+  { label: 'Places', href: url('places/') },
+];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
+const iconButton =
+  'inline-flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-current/10';
+---
+
+<header class="relative border-b-3 border-line bg-header text-header-ink [&_:focus-visible]:outline-current">
+  <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2 sm:px-6">
+    <a href={url()} class="mr-auto py-1 font-display text-3xl sm:text-4xl">The Maltiverse</a>
+
+    <nav
+      id="site-menu"
+      aria-label="Main"
+      class="absolute inset-x-0 top-full z-10 hidden border-y border-line bg-header px-4 py-2 shadow-lg data-open:block md:static md:block md:border-0 md:p-0 md:shadow-none"
+    >
+      <ul class="md:flex md:gap-2">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={current(href)}
+                class="block rounded-md px-3 py-3 text-lg hover:bg-current/10 aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-6 md:py-2"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button id="mode-toggle" type="button" aria-label="Switch color mode" class={iconButton}>
+      <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+      </svg>
+      <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+    </button>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      class:list={[iconButton, 'md:hidden']}
+    >
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const modeToggle = document.querySelector<HTMLButtonElement>('#mode-toggle')!;
+
+  const setMode = (dark: boolean) => {
+    root.classList.toggle('dark', dark);
+    modeToggle.ariaLabel = `Switch to ${dark ? 'light' : 'dark'} mode`;
+  };
+  setMode(root.classList.contains('dark'));
+
+  modeToggle.addEventListener('click', () => {
+    const dark = !root.classList.contains('dark');
+    setMode(dark);
+    // Choosing the mode the system already uses goes back to following the system.
+    if (dark === system.matches) localStorage.removeItem('mode');
+    else localStorage.setItem('mode', dark ? 'dark' : 'light');
+  });
+  system.addEventListener('change', (event) => {
+    if (!localStorage.getItem('mode')) setMode(event.matches);
+  });
+
+  const menu = document.querySelector<HTMLElement>('#site-menu')!;
+  const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const setMenu = (open: boolean) => {
+    menu.toggleAttribute('data-open', open);
+    menuToggle.ariaExpanded = String(open);
+  };
+  menuToggle.addEventListener('click', () => setMenu(!menu.hasAttribute('data-open')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.hasAttribute('data-open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (!menu.contains(target) && !menuToggle.contains(target)) setMenu(false);
+  });
+</script>

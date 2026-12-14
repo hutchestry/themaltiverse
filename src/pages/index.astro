@@ -1,13 +1,20 @@
 ---
+import RecipeCards from '../components/RecipeCards.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/format';
+import { getRecipes } from '../lib/recipes';
+
+const latest = (await getRecipes()).slice(0, 6);
 ---
 
 <Base>
-  <h1>The Maltiverse</h1>
-  <p>Homebrew recipes, and places worth stopping for a beer.</p>
-  <ul>
-    <li><a href={url('recipes/')}>Recipes</a></li>
-    <li><a href={url('places/')}>Places</a></li>
-  </ul>
+  <h1 class="max-w-prose font-secondary text-2xl text-muted">
+    Homebrew recipes, and places worth stopping for a beer.
+  </h1>
+
+  <h2 class="mt-12 mb-4 text-2xl font-semibold">Latest brews</h2>
+  <RecipeCards recipes={latest} />
+  <p class="mt-6">
+    <a href={url('recipes/')} class="text-accent underline underline-offset-4">See all recipes</a>
+  </p>
 </Base>

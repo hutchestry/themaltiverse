@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, url } from '../lib/format';
+
+interface Props {
+  recipes: CollectionEntry<'recipes'>[];
+}
+const { recipes } = Astro.props;
+---
+
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    recipes.map(({ id, data }) => (
+      <li>
+        <a
+          href={url(`recipes/${id}/`)}
+          class="block h-full rounded-lg border-3 border-line bg-surface p-5 hover:border-accent hover:shadow-[5px_5px_0_var(--accent)] motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-1"
+        >
+          <span class="font-display text-heading text-lg font-semibold">{data.title}</span>
+          <span class="mt-1 block text-muted">{data.style}</span>
+          {data.brewedOn && (
+            <span class="mt-3 block text-sm text-muted">Brewed {formatDate(data.brewedOn)}</span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@fontsource/germania-one/latin.css';
+@import '@fontsource/paprika/latin.css';
+@plugin '@tailwindcss/typography';
+
+/* The script in Base.astro puts .dark on <html>, following the system until the visitor chooses. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bright-yellow: #FFEA00;
+  --color-black: #000;
+  --color-white: #fff;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-header: var(--header);
+  --color-header-ink: var(--header-ink);
+  --color-logo: var(--logo);
+  --font-display: var(--display);
+  /* For callouts and larger blocks of text: class="font-secondary". */
+  --font-secondary: 'Paprika', Georgia, serif;
+}
+
+/* Black on bright yellow by day, yellow on black by night. */
+:root {
+  color-scheme: light;
+  --page: var(--color-bright-yellow);
+  --surface: #fff;
+  --ink: #000;
+  --muted: #444;
+  --line: #000;
+  --accent: var(--ink);
+  --header: #fff;
+  --header-ink: #000;
+  --logo: #000;
+  --heading: var(--ink);
+  --display: 'Germania One', Georgia, serif;
+  /* Both fonts have a single weight, so don't let the browser fake a bold. */
+  font-synthesis-weight: none;
+}
+.dark {
+  color-scheme: dark;
+  --page: #000;
+  --surface: #000000B3;
+  --ink: #fff;
+  --heading: var(--color-bright-yellow);
+  --muted: #ccc;
+  --line: var(--color-bright-yellow);
+  --accent: var(--color-bright-yellow);
+  --header: var(--color-bright-yellow);
+  --header-ink: #000;
+  --logo: #000;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+    font-family: var(--display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Markdown content picks up the theme colors. */
+@utility prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--heading);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
