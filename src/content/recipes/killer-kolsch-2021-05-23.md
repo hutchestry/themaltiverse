@@ -11,7 +11,7 @@ abv: 4.6
 ibu: 16
 srm: 3
 ingredients:
-  - { name: Munich malt, kind: grain, amount: 8.5, unit: lb }
+  - { name: Pilsner malt, kind: grain, amount: 8.5, unit: lb }
   - { name: Vienna malt, kind: grain, amount: 0.25, unit: lb }
   - { name: Caravienne malt, kind: grain, amount: 0.25, unit: lb }
   - { name: Hallertauer, kind: hop, amount: 0.3, unit: oz, alphaAcid: 4.3, use: first wort }

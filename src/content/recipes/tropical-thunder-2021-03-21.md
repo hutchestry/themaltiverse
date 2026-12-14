@@ -13,9 +13,9 @@ ingredients:
   - { name: Carapils (Briess), kind: grain, amount: 1, unit: lb, srm: 1.5 }
   - { name: Flaked wheat, kind: grain, amount: 1, unit: lb, srm: 1.6 }
   - { name: Milk sugar (lactose), kind: sugar, amount: 1, unit: lb, srm: 0 }
-  - { name: Hallertau, kind: hop, amount: 0.3, unit: oz, alphaAcid: 3.75, boilMinutes: 5 }
-  - { name: Hersbrucker, kind: hop, amount: 0.4, unit: oz, alphaAcid: 3.75, boilMinutes: 5 }
-  - { name: Citra, kind: hop, amount: 0.3, unit: oz, alphaAcid: 3.75, boilMinutes: 5 }
+  - { name: Hallertau, kind: hop, amount: 0.3, unit: oz, boilMinutes: 5 }
+  - { name: Hersbrucker, kind: hop, amount: 0.4, unit: oz, boilMinutes: 5 }
+  - { name: Citra, kind: hop, amount: 0.3, unit: oz, boilMinutes: 5 }
   - { name: Lallemand Philly Sour, kind: yeast, amount: 1, unit: pkg, note: 1–2 packs }
 mash:
   - { tempF: 149, minutes: 60 }

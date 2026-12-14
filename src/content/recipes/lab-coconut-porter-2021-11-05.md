@@ -9,7 +9,7 @@ boilMinutes: 60
 og: 1.065
 fg: 1.019
 ibu: 39
-srm: 74
+srm: 38
 ingredients:
   - { name: Maris Otter pale malt, kind: grain, amount: 10.8, unit: lb }
   - { name: Crystal malt, kind: grain, amount: 0.55, unit: lb }
