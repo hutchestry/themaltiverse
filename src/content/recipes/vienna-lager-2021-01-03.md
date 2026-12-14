@@ -2,6 +2,7 @@
 title: Salzburger Vienna Lager (Modified)
 style: Vienna Lager
 brewedOn: 2021-01-03
+source: { name: "Josh Weikert, Craft Beer & Brewing", url: "https://www.beerandbrewing.com/salzburger-vienna-lager-recipe" }
 method: all-grain
 batchGallons: 5
 boilMinutes: 60
@@ -25,18 +26,26 @@ fermentation:
   - { stage: Cold crash, tempF: 35 }
 ---
 
-## Directions
-Mill the grains and mix with **3.2 gallons** (12.1 l) of **163°F (73°C) strike water** to reach a **mash temperature of 152°F** (67°C). Hold this temperature for **60 minutes**. Vorlauf until your runnings are clear, then run off into the kettle. **Sparge the grains with 4.1 gallons** (15.4 l) and top up as necessary to **obtain 6 gallons** (23 l) of wort. **Boil for 60 minutes**, following the hops schedule.
+## Brew day
 
-After the boil, chill the wort to slightly below fermentation temperature, about 50°F (10°C). Aerate the wort with pure oxygen or filtered air and pitch the yeast. Ferment at 50°F (10°C) for 3 days, then allow temperature to rise to 60°F (16°C) over the next 4 days. Upon completion of fermentation, crash the beer to 35°F (2°C), then bottle or keg and carbonate to approximately 2.25 volumes of CO2.
+- Mash in with 3.2 gal of water at 163°F.
+- Recirculate until the runnings are clear, then drain into the kettle.
+- Sparge with 4.1 gal of water, topping up if needed to collect 6 gal of wort.
+- Keep the sparge water at 170°F or below, acidified with lactic acid to just under pH 7.
+- Chill to about 50°F, aerate well and pitch.
 
-## Tips for success
-Let this beer sit in the fridge for a solid **4–6 weeks** before opening it! Not only will the lagering time allow the beer to clear to a nice crystalline amber, but it will also round off the bitterness and lingering hints of roast, leaving behind a dry, toasty, floral delight. That chocolate malt is the secret ingredient: it keeps the beer nice and dry for months, and without it, you could easily end up with an overly sweet melanoidin bomb.
+## Yeast
+
+- Use fresh liquid yeast, ideally from a starter. Aim for one to two pints of slurry per 10 gal.
+- Bring the starter down to pitching temperature along with the wort.
+- To aerate, use a sanitized stainless whisk until there are a couple of inches of foam, or a new, sanitized paint stirrer on a drill.
+
+## Packaging
+
+- After the cold crash, bottle or keg at about 2.25 volumes of CO2.
+- Lager it in the fridge for 4–6 weeks before opening. It clears, and the bitterness and roast soften.
 
 ## Notes
 
-* bring starter down to pitching temp along with wort
-* acidify sparge water with lactic acid to just below pH 7 and do not sparge at a temperature higher than 170 °F
-* Use fresh, liquid yeast, preferably do a starter and pitch one to two pints of slurry per 10 gallons
-* oxygenate w/ a sanitized stainless steel whisk until it has at least a couple inches (several centimeters) of foam on top. 
-* sanitize a (new) paint stirrer, attach it to an electric drill and agitate the wort accordingly
+- The original recipe uses Wyeast 2206 (Bavarian Lager). This version uses WLP838 instead.
+- Don't skip the chocolate malt. The small amount keeps the beer dry and stops it from turning too sweet.

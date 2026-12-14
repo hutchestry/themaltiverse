@@ -1,7 +1,7 @@
 ---
-title: TrimTab Continuum IPA
+title: Continuum-Inspired IPA
 style: IPA
-source: { name: "TrimTab Brewing Co., February 17, 2019" }
+source: { name: "Adapted from TrimTab's Mosaic Singularity IPA, Craft Beer & Brewing", url: "https://www.beerandbrewing.com/trimtab-mosaic-singularity-ipa-recipe" }
 method: all-grain
 batchGallons: 5
 boilMinutes: 60
@@ -35,3 +35,9 @@ fermentation:
 - Take the kettle off the heat to stir in the lactose, then return it to a boil for the last 10 minutes.
 - Chill to about 64°F, aerate and pitch.
 - Add half the dry hops at about 1.048 and the other half at about 1.024.
+
+## Notes
+
+- Inspired by Continuum, another IPA from TrimTab Brewing Co. This isn't their recipe; it's a homebrew take based on the information on the can.
+- Compared with Mosaic Singularity, it uses wheat instead of oats, Citra for the 15 minute addition, El Dorado for the dry hop and Cosmic Punch yeast.
+- The gravity, ABV, IBU and alpha acid figures are carried over from Mosaic Singularity, so treat them as estimates.

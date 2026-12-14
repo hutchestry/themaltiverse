@@ -2,6 +2,7 @@
 title: 242 Cherry Bomb
 style: Berliner Weisse
 brewedOn: 2022-07-10
+source: { name: Schoolhouse Beer, url: "https://www.schoolhousebeer.com/" }
 method: all-grain
 batchGallons: 5
 boilMinutes: 60

@@ -2,6 +2,7 @@
 title: Killer Kölsch
 style: Kölsch
 brewedOn: 2021-05-23
+source: { name: "Gordon Strong, American Homebrewers Association Big Brew 2015", url: "https://homebrewersassociation.org/homebrew-recipe/2015-big-brew-recipe-3-killer-kolsch/" }
 method: all-grain
 batchGallons: 5
 boilMinutes: 90
