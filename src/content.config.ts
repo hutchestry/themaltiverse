@@ -47,6 +47,16 @@ const recipes = defineCollection({
   }),
 });
 
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    // Position on the homebrewing page, lowest first.
+    order: z.number(),
+  }),
+});
+
 const places = defineCollection({
   loader: file('./src/data/places.json'),
   schema: z.object({
@@ -62,4 +72,4 @@ const places = defineCollection({
   }),
 });
 
-export const collections = { recipes, places };
+export const collections = { recipes, guides, places };

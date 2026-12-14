@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  title: string;
+}
+const { href, title } = Astro.props;
+---
+
+<a
+  href={href}
+  class="block h-full rounded-lg border-3 border-line bg-surface p-5 hover:border-accent hover:shadow-[5px_5px_0_var(--accent)] motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-1"
+>
+  <span class="font-display text-heading text-lg font-semibold">{title}</span>
+  <slot />
+</a>

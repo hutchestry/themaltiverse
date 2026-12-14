@@ -2,7 +2,7 @@
 import { url } from '../lib/format';
 
 const links = [
-  { label: 'Recipes', href: url('recipes/') },
+  { label: 'Homebrewing', href: url('homebrewing/') },
   { label: 'Places', href: url('places/') },
 ];
 const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);

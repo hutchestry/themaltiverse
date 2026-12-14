@@ -15,6 +15,6 @@ const latest = (await getRecipes()).slice(0, 6);
   <h2 class="mt-12 mb-4 text-2xl font-semibold">Latest brews</h2>
   <RecipeCards recipes={latest} />
   <p class="mt-6">
-    <a href={url('recipes/')} class="text-accent underline underline-offset-4">See all recipes</a>
+    <a href={url('homebrewing/recipes/')} class="text-accent underline underline-offset-4">See all recipes</a>
   </p>
 </Base>

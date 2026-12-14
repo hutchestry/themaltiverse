@@ -1,0 +1,20 @@
+---
+interface Props {
+  links: { label: string; href: string }[];
+}
+const { links } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-3">
+  <ol class="flex flex-wrap">
+    {
+      links.map(({ label, href }) => (
+        <li class="not-first:before:mx-2 not-first:before:content-['/']">
+          <a href={href} class="text-accent underline underline-offset-4">
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

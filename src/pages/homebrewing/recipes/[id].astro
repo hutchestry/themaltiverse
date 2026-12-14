@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import { formatDate, gravity } from '../../lib/format';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Base from '../../../layouts/Base.astro';
+import { formatDate, gravity, url } from '../../../lib/format';
 
 export async function getStaticPaths() {
   const recipes = await getCollection('recipes');
@@ -38,6 +39,12 @@ const heading = 'mt-10 mb-3 text-2xl font-semibold';
 ---
 
 <Base title={data.title}>
+  <Breadcrumbs
+    links={[
+      { label: 'Homebrewing', href: url('homebrewing/') },
+      { label: 'Recipes', href: url('homebrewing/recipes/') },
+    ]}
+  />
   <h1 class="text-3xl font-bold sm:text-4xl">{data.title}</h1>
   <p class="mt-2 text-muted">
     {data.style}, {data.method}{data.brewedOn && `, brewed ${formatDate(data.brewedOn)}`}

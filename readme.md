@@ -9,5 +9,6 @@ npm run build    # type-check and build to dist/
 ```
 
 - Recipes: one markdown file each in `src/content/recipes/`
+- Guides and tips: one markdown file each in `src/content/guides/`
 - Places: `src/data/places.json`
-- Both are validated by the schemas in `src/content.config.ts`
+- All are validated by the schemas in `src/content.config.ts`
