@@ -1,6 +1,7 @@
 ---
 title: TrimTab Mosaic Singularity IPA
 style: IPA
+categories: [ipa, neipa]
 source: { name: "TrimTab Brewing Co., Craft Beer & Brewing", url: "https://www.beerandbrewing.com/trimtab-mosaic-singularity-ipa-recipe" }
 method: all-grain
 batchGallons: 5

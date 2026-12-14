@@ -1,6 +1,7 @@
 ---
 title: Continuum-Inspired IPA
 style: IPA
+categories: [ipa, neipa]
 source: { name: "Adapted from TrimTab's Mosaic Singularity IPA, Craft Beer & Brewing", url: "https://www.beerandbrewing.com/trimtab-mosaic-singularity-ipa-recipe" }
 method: all-grain
 batchGallons: 5

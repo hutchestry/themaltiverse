@@ -1,6 +1,7 @@
 ---
 title: Tropical Thunder
 style: Berliner Weisse
+categories: [sour]
 brewedOn: 2021-03-21
 method: all-grain
 batchGallons: 5

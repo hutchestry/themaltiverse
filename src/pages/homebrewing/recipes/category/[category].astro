@@ -1,0 +1,34 @@
+---
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import CategoryNav from '../../../../components/CategoryNav.astro';
+import RecipeCards from '../../../../components/RecipeCards.astro';
+import { categories, categoryKeys } from '../../../../data/categories';
+import Base from '../../../../layouts/Base.astro';
+import { url } from '../../../../lib/format';
+import { getRecipes } from '../../../../lib/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return categoryKeys
+    .map((category) => ({
+      params: { category },
+      props: { category, recipes: recipes.filter((r) => r.data.categories.includes(category)) },
+    }))
+    .filter(({ props }) => props.recipes.length > 0);
+}
+
+const { category, recipes } = Astro.props;
+const title = `${categories[category]} Recipes`;
+---
+
+<Base title={title}>
+  <Breadcrumbs
+    links={[
+      { label: 'Homebrewing', href: url('homebrewing/') },
+      { label: 'Recipes', href: url('homebrewing/recipes/') },
+    ]}
+  />
+  <h1 class="mb-6 text-3xl font-bold sm:text-4xl">{title}</h1>
+  <CategoryNav current={category} />
+  <RecipeCards recipes={recipes} />
+</Base>

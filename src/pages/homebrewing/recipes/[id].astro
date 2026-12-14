@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { categories } from '../../../data/categories';
 import Base from '../../../layouts/Base.astro';
 import { formatDate, gravity, url } from '../../../lib/format';
 
@@ -56,6 +57,18 @@ const heading = 'mt-10 mb-3 text-2xl font-semibold';
       </p>
     )
   }
+
+  <p class="mt-2 text-muted">
+    Categories:{' '}
+    {
+      data.categories.map((key, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={url(`homebrewing/recipes/category/${key}/`)} class="text-accent underline underline-offset-4">{categories[key]}</a>
+        </>
+      ))
+    }
+  </p>
 
   <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-4 rounded-lg border-3 border-line bg-surface px-5 py-4">
     {stats.map(([label, value]) => <div><dt class="text-sm text-muted">{label}</dt><dd class="font-semibold">{value}</dd></div>)}

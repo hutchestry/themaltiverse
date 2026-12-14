@@ -1,6 +1,7 @@
 ---
 title: Coconut IPA
 style: IPA
+categories: [ipa]
 brewedOn: 2020-08-29
 method: all-grain
 fg: 1.014

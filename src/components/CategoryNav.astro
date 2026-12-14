@@ -1,0 +1,40 @@
+---
+import { categories, categoryKeys, type Category } from '../data/categories';
+import { url } from '../lib/format';
+import { getRecipes } from '../lib/recipes';
+
+interface Props {
+  /** The category being shown, or "all". */
+  current?: Category | 'all';
+}
+const { current } = Astro.props;
+
+const recipes = await getRecipes();
+const links = [
+  { key: 'all', label: 'All', count: recipes.length, href: url('homebrewing/recipes/') },
+  ...categoryKeys.map((key) => ({
+    key,
+    label: categories[key],
+    count: recipes.filter((r) => r.data.categories.includes(key)).length,
+    href: url(`homebrewing/recipes/category/${key}/`),
+  })),
+].filter(({ count }) => count > 0);
+---
+
+<nav aria-label="Recipe categories" class="mb-6">
+  <ul class="flex flex-wrap gap-2">
+    {
+      links.map(({ key, label, count, href }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={key === current ? 'page' : undefined}
+            class="block rounded-full border-3 border-line bg-surface px-4 py-1.5 hover:bg-accent hover:text-page aria-[current=page]:bg-accent aria-[current=page]:text-page"
+          >
+            {label} <span class="text-sm">({count})</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

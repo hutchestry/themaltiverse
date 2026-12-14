@@ -1,6 +1,7 @@
 ---
 title: Salzburger Vienna Lager (Modified)
 style: Vienna Lager
+categories: [lager]
 brewedOn: 2021-01-03
 source: { name: "Josh Weikert, Craft Beer & Brewing", url: "https://www.beerandbrewing.com/salzburger-vienna-lager-recipe" }
 method: all-grain

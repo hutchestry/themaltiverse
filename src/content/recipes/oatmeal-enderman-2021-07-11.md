@@ -1,6 +1,7 @@
 ---
 title: Oatmeal Enderman
 style: Milk Stout
+categories: [stout]
 brewedOn: 2021-07-11
 method: all-grain
 boilMinutes: 60

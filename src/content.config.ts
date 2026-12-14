@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { categoryKeys } from './data/categories';
 
 const ingredient = z.object({
   name: z.string(),
@@ -21,6 +22,7 @@ const recipes = defineCollection({
   schema: z.object({
     title: z.string(),
     style: z.string(),
+    categories: z.array(z.enum(categoryKeys)).min(1),
     // Optional fields are left out when the original notes don't record them.
     brewedOn: z.coerce.date().optional(),
     source: z.object({ name: z.string(), url: z.url().optional() }).optional(),

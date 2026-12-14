@@ -1,6 +1,7 @@
 ---
 title: Tiny, Short & Shoddy Märzen
 style: Märzen
+categories: [lager]
 brewedOn: 2021-08-05
 source: { name: Brülosophy, url: "https://brulosophy.com/2019/09/19/short-shoddy-marzen/" }
 method: all-grain

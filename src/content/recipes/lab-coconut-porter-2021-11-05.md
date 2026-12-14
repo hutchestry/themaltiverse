@@ -1,6 +1,7 @@
 ---
 title: LAB Coconut Porter
 style: Porter
+categories: [porter]
 brewedOn: 2021-11-05
 source: { name: "Ken Bazley, London Amateur Brewers, in Zymurgy (September/October 2013)", url: "https://homebrewersassociation.org/homebrew-recipe/lab-coconut-porter/" }
 method: all-grain
