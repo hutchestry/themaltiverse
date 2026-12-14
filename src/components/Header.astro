@@ -4,6 +4,7 @@ import { url } from '../lib/format';
 const links = [
   { label: 'Homebrewing', href: url('homebrewing/') },
   { label: 'Places', href: url('places/') },
+  { label: 'History', href: url('timeline/') },
 ];
 const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 const iconButton =
@@ -26,7 +27,7 @@ const iconButton =
               <a
                 href={href}
                 aria-current={current(href)}
-                class="block rounded-md px-3 py-3 text-lg hover:bg-current/10 aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-6 md:py-2"
+                class="block rounded-md px-3 py-3 text-lg hover:bg-current/10 aria-[current=page]:underline aria-[current=page]:decoration-3 aria-[current=page]:underline-offset-6 md:py-2"
               >
                 {label}
               </a>

@@ -60,6 +60,10 @@
 }
 
 @layer base {
+  /* Always reserve the scrollbar, so short pages don't shift sideways. */
+  html {
+    overflow-y: scroll;
+  }
   h1,
   h2,
   h3 {

@@ -1,4 +1,5 @@
 ---
+import Card from '../components/Card.astro';
 import RecipeCards from '../components/RecipeCards.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/format';
@@ -17,4 +18,9 @@ const latest = (await getRecipes()).slice(0, 6);
   <p class="mt-6">
     <a href={url('homebrewing/recipes/')} class="text-accent underline underline-offset-4">See all recipes</a>
   </p>
+
+  <h2 class="mt-12 mb-4 text-2xl font-semibold">Beer history</h2>
+  <Card href={url('timeline/')} title="Brewing Timeline">
+    <span class="mt-1 block text-muted">Six thousand years of beer, from clay jars to homebrew.</span>
+  </Card>
 </Base>
