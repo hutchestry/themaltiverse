@@ -13,3 +13,5 @@ npm run build    # type-check and build to dist/
 - Guides and tips: one markdown file each in `src/content/guides/`
 - Places: `src/data/places.json`
 - All are validated by the schemas in `src/content.config.ts`
+
+Pushing to `main` publishes the site through `.github/workflows/deploy.yml`.
