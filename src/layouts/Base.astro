@@ -1,0 +1,68 @@
+---
+import { url } from '../lib/format';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | The Maltiverse` : 'The Maltiverse'}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={url()}>The Maltiverse</a>
+      <nav>
+        <a href={url('recipes/')}>Recipes</a>
+        <a href={url('places/')}>Places</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fffdf8, #1b1714);
+    --text: light-dark(#2b211a, #efe6da);
+    --muted: light-dark(#6d5d50, #b5a596);
+    --line: light-dark(#e3d8c8, #43382f);
+    --accent: light-dark(#96500b, #eda84a);
+  }
+  body {
+    margin: 0 auto;
+    max-width: 52rem;
+    padding: 0 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, sans-serif;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; gap: 1.25rem; }
+  a { color: var(--accent); }
+  .brand { font-weight: 700; text-decoration: none; }
+  h1, h2, h3 { line-height: 1.25; }
+  h2 { margin-top: 2.5rem; }
+  .muted { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.5rem 0.75rem 0.5rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+  .list { padding: 0; list-style: none; }
+  .list li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 1rem; }
+  dt { color: var(--muted); font-size: 0.875rem; }
+  dd { margin: 0; font-weight: 600; }
+</style>

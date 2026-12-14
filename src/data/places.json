@@ -1,0 +1,6 @@
+[
+  { "id": "the-alchemist", "name": "The Alchemist", "type": "brewery", "city": "Stowe", "state": "VT" },
+  { "id": "tree-house", "name": "Tree House", "type": "brewery", "city": "Charlton", "state": "MA" },
+  { "id": "aardwolf", "name": "Aardwolf", "type": "brewery", "city": "Jacksonville", "state": "FL" },
+  { "id": "nine-giant", "name": "Nine Giant", "type": "brewery", "city": "Cincinnati", "state": "OH" }
+]

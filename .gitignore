@@ -12,3 +12,6 @@ hugo.linux
 hugo.darwin
 dist
 tmp
+
+# Astro
+.astro/

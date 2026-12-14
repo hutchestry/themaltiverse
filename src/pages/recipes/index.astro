@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, url } from '../../lib/format';
+
+const recipes = (await getCollection('recipes')).sort(
+  (a, b) => b.data.brewedOn.getTime() - a.data.brewedOn.getTime(),
+);
+---
+
+<Base title="Recipes">
+  <h1>Recipes</h1>
+  <ul class="list">
+    {
+      recipes.map(({ id, data }) => (
+        <li>
+          <a href={url(`recipes/${id}/`)}>{data.title}</a>
+          <div class="muted">{data.style}, brewed {formatDate(data.brewedOn)}</div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

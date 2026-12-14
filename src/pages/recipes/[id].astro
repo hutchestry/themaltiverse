@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, gravity } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes');
+  return recipes.map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
+}
+
+const { recipe } = Astro.props;
+const { data } = recipe;
+const { Content } = await render(recipe);
+
+const stats = [
+  ['Batch', `${data.batchGallons} gal`],
+  ['Boil', `${data.boilMinutes} min`],
+  ['OG', gravity(data.og)],
+  ['FG', gravity(data.fg)],
+  ['ABV', data.abv && `${data.abv}%`],
+  ['IBU', data.ibu],
+  ['Efficiency', data.efficiency && `${data.efficiency}%`],
+].filter(([, value]) => value !== undefined);
+
+const detail = (i: (typeof data.ingredients)[number]) =>
+  [
+    i.srm !== undefined && `${i.srm} SRM`,
+    i.alphaAcid !== undefined && `${i.alphaAcid}% AA`,
+    i.boilMinutes !== undefined && `boil ${i.boilMinutes} min`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+---
+
+<Base title={data.title}>
+  <h1>{data.title}</h1>
+  <p class="muted">{data.style}, {data.method}, brewed {formatDate(data.brewedOn)}</p>
+
+  <dl>
+    {stats.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+
+  <h2>Ingredients</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Amount</th><th>Ingredient</th><th>Type</th><th>Details</th></tr></thead>
+      <tbody>
+        {
+          data.ingredients.map((i) => (
+            <tr>
+              <td>{i.amount} {i.unit}</td>
+              <td>{i.name}</td>
+              <td>{i.kind}</td>
+              <td>{detail(i)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Mash</h2>
+  <ul>{data.mash.map((s) => <li>{s.tempF}°F for {s.minutes} minutes</li>)}</ul>
+
+  <h2>Fermentation</h2>
+  <ul>
+    {
+      data.fermentation.map((s) => (
+        <li>{s.stage}: {s.days !== undefined && `${s.days} days at `}{s.tempF}°F</li>
+      ))
+    }
+  </ul>
+
+  <Content />
+</Base>
