@@ -1,0 +1,105 @@
+---
+// The contact form, used in the pop-up on every page and on the /contact/ fallback page.
+// Turnstile's test key always passes, so the form works locally. The real key comes from
+// PUBLIC_TURNSTILE_SITE_KEY in Cloudflare's build settings.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
+const field = 'mt-1 block w-full rounded-lg border-3 border-line bg-surface px-3 py-2';
+---
+
+<form method="post" action="/api/contact" class="contact-form space-y-5">
+  <label class="block">
+    <span class="font-semibold">Name</span>
+    <input name="name" required maxlength="100" autocomplete="name" class={field} />
+  </label>
+  <label class="block">
+    <span class="font-semibold">Email</span>
+    <input name="email" type="email" required maxlength="254" autocomplete="email" class={field} />
+  </label>
+  <label class="block">
+    <span class="font-semibold">Message</span>
+    <textarea name="message" required maxlength="5000" rows="6" class={field}></textarea>
+  </label>
+  {/* Hidden from people; only bots fill it in. */}
+  <div class="hidden" aria-hidden="true">
+    <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="spam-check min-h-[65px]" data-sitekey={siteKey}></div>
+  <button
+    type="submit"
+    class="cursor-pointer rounded-full border-3 border-line bg-accent px-6 py-2 font-semibold text-page disabled:cursor-wait disabled:opacity-60"
+  >
+    Send message
+  </button>
+  <p role="status" class="contact-status font-semibold empty:hidden"></p>
+</form>
+
+<script>
+  type Turnstile = {
+    render: (el: HTMLElement, options: { sitekey: string; theme: string }) => string;
+    reset: (id: string) => void;
+  };
+
+  // Cloudflare's spam check loads only when a form is first shown.
+  let loading: Promise<Turnstile> | undefined;
+  function loadTurnstile() {
+    loading ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = () => resolve((window as unknown as { turnstile: Turnstile }).turnstile);
+      script.onerror = reject;
+      document.head.append(script);
+    });
+    return loading;
+  }
+
+  const widgets = new WeakMap<HTMLFormElement, Promise<{ turnstile: Turnstile; id: string }>>();
+  function prepare(form: HTMLFormElement) {
+    if (!widgets.has(form)) {
+      widgets.set(
+        form,
+        loadTurnstile().then((turnstile) => {
+          const box = form.querySelector<HTMLElement>('.spam-check')!;
+          const dark = document.documentElement.classList.contains('dark');
+          return { turnstile, id: turnstile.render(box, { sitekey: box.dataset.sitekey!, theme: dark ? 'dark' : 'light' }) };
+        }),
+      );
+    }
+    return widgets.get(form)!;
+  }
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.contact-form')) {
+    const status = form.querySelector<HTMLElement>('.contact-status')!;
+    const button = form.querySelector('button')!;
+
+    // The pop-up asks for this when it opens; a form already on the page is prepared now.
+    form.addEventListener('contact:prepare', () => prepare(form));
+    if (!form.closest('dialog')) prepare(form);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const result: { ok: boolean; error?: string } = await response.json();
+        if (result.ok) {
+          form.reset();
+          status.textContent = 'Thanks! Your message was sent.';
+        } else {
+          status.textContent = result.error ?? 'Something went wrong. Please try again.';
+        }
+      } catch {
+        status.textContent = 'Your message could not be sent. Check your connection and try again.';
+      } finally {
+        // A spam check result only works once, so get a fresh one for the next try.
+        prepare(form).then(({ turnstile, id }) => turnstile.reset(id)).catch(() => {});
+        button.disabled = false;
+      }
+    });
+  }
+</script>

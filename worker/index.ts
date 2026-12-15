@@ -22,12 +22,12 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
-  // The page's script asks for JSON. Without JavaScript, the browser gets sent back to the page.
+  // The form's script asks for JSON. Without JavaScript, the browser goes to a result page.
   const wantsJson = request.headers.get('Accept')?.includes('application/json') ?? false;
   const reply = (status: number, error?: string) =>
     wantsJson
       ? Response.json(error ? { ok: false, error } : { ok: true }, { status })
-      : Response.redirect(new URL(`/contact/?status=${error ? 'error' : 'sent'}`, request.url).href, 303);
+      : Response.redirect(new URL(`/contact/${error ? 'failed' : 'sent'}/`, request.url).href, 303);
 
   let form: FormData;
   try {

@@ -1,0 +1,24 @@
+---
+// Where the Worker sends people who used the form without JavaScript.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/format';
+
+export function getStaticPaths() {
+  return [
+    { params: { result: 'sent' }, props: { title: 'Message sent', text: 'Thanks! Your message was sent.' } },
+    { params: { result: 'failed' }, props: { title: 'Message not sent', text: 'Something went wrong, and your message was not sent.' } },
+  ];
+}
+const { title, text } = Astro.props;
+const sent = Astro.params.result === 'sent';
+---
+
+<Base title={title} contactDialog={false}>
+  <h1 class="text-3xl font-bold sm:text-4xl">{title}</h1>
+  <p class="mt-3 font-secondary text-2xl text-muted">{text}</p>
+  <p class="mt-6">
+    <a href={sent ? url() : url('contact/')} class="text-accent underline underline-offset-4">
+      {sent ? 'Back to the home page' : 'Try again'}
+    </a>
+  </p>
+</Base>
