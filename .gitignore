@@ -10,3 +10,7 @@ tmp
 
 # Astro
 .astro/
+
+# Cloudflare
+.wrangler/
+.dev.vars

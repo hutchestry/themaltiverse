@@ -29,7 +29,8 @@ const { title } = Astro.props;
     <Header />
     <main class="mx-auto w-full max-w-5xl grow px-4 py-8 sm:px-6 sm:py-12"><slot /></main>
     <footer class="border-t-3 border-white dark:border-bright-yellow px-4 py-6 text-center text-sm text-muted">
-      Copyright 2026 The Maltiverse
+      Copyright 2026 The Maltiverse ·{' '}
+      <a href={url('contact/')} class="underline underline-offset-4">Contact</a>
     </footer>
   </body>
 </html>
