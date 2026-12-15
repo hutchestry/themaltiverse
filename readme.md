@@ -14,4 +14,12 @@ npm run build    # type-check and build to dist/
 - Places: `src/data/places.json`
 - All are validated by the schemas in `src/content.config.ts`
 
-Pushing to `main` publishes the site through `.github/workflows/deploy.yml`.
+## Hosting
+
+The site and its contact form run as one Cloudflare Worker (`wrangler.jsonc`, `worker/index.ts`).
+Cloudflare builds and deploys it when `main` changes.
+
+- `npm run preview` builds the site and runs it with the Worker at http://localhost:8787
+- Local secrets go in `.dev.vars`, which isn't committed. Use Turnstile's test secret there.
+- In Cloudflare, set the `TURNSTILE_SECRET` and `CONTACT_TO` secrets, and the
+  `PUBLIC_TURNSTILE_SITE_KEY` build variable.
