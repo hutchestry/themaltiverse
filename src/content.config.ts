@@ -64,8 +64,16 @@ const places = defineCollection({
   schema: z.object({
     name: z.string(),
     type: z.enum(['brewery', 'taphouse', 'bottle-shop', 'restaurant']),
+    street: z.string().optional(),
     city: z.string(),
     state: z.string().length(2),
+    zip: z.string().regex(/^\d{5}$/).optional(),
+    phone: z.string().optional(),
+    website: z.url().optional(),
+    // Each line is a group of days, e.g. { days: 'Tue–Thu', time: '3pm–11pm' }.
+    hours: z.array(z.object({ days: z.string(), time: z.string() })).optional(),
+    // When the details above were last checked, since hours change.
+    checkedOn: z.coerce.date().optional(),
     // Needed by the route planner; optional until each place is geocoded.
     coordinates: z
       .object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) })

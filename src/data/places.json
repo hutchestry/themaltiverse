@@ -1,6 +1,181 @@
 [
-  { "id": "the-alchemist", "name": "The Alchemist", "type": "brewery", "city": "Stowe", "state": "VT" },
-  { "id": "tree-house", "name": "Tree House", "type": "brewery", "city": "Charlton", "state": "MA" },
-  { "id": "aardwolf", "name": "Aardwolf", "type": "brewery", "city": "Jacksonville", "state": "FL" },
-  { "id": "nine-giant", "name": "Nine Giant", "type": "brewery", "city": "Cincinnati", "state": "OH" }
+  {
+    "id": "the-alchemist",
+    "name": "The Alchemist",
+    "type": "brewery",
+    "street": "100 Cottage Club Road",
+    "city": "Stowe",
+    "state": "VT",
+    "zip": "05672",
+    "phone": "(802) 253-6708",
+    "website": "https://alchemistbeer.com/",
+    "hours": [
+      {
+        "days": "Fri–Wed",
+        "time": "11am–7pm"
+      },
+      {
+        "days": "Thu",
+        "time": "11am–8pm"
+      }
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "tree-house",
+    "name": "Tree House",
+    "type": "brewery",
+    "street": "129 Sturbridge Rd",
+    "city": "Charlton",
+    "state": "MA",
+    "zip": "01507",
+    "phone": "(413) 523-2367",
+    "website": "https://treehousebrew.com/",
+    "hours": [
+      {
+        "days": "Mon–Thu",
+        "time": "11am–9pm"
+      },
+      {
+        "days": "Fri–Sat",
+        "time": "11am–10pm"
+      },
+      {
+        "days": "Sun",
+        "time": "11am–8pm"
+      }
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "aardwolf",
+    "name": "Aardwolf",
+    "type": "brewery",
+    "street": "1461 Hendricks Ave",
+    "city": "Jacksonville",
+    "state": "FL",
+    "zip": "32207",
+    "phone": "(904) 301-0755",
+    "website": "https://www.aardwolfbrewing.com/",
+    "hours": [
+      {
+        "days": "Mon",
+        "time": "Closed"
+      },
+      {
+        "days": "Tue–Thu",
+        "time": "3pm–11pm"
+      },
+      {
+        "days": "Fri",
+        "time": "3pm–midnight"
+      },
+      {
+        "days": "Sat",
+        "time": "noon–midnight"
+      },
+      {
+        "days": "Sun",
+        "time": "noon–9pm"
+      }
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "nine-giant",
+    "name": "Nine Giant Brewpub",
+    "type": "brewery",
+    "street": "6095 Montgomery Rd",
+    "city": "Cincinnati",
+    "state": "OH",
+    "zip": "45213",
+    "phone": "(513) 366-4550",
+    "website": "https://ninegiant.com/brewpub",
+    "hours": [
+      {
+        "days": "Mon",
+        "time": "Closed"
+      },
+      {
+        "days": "Tue–Thu",
+        "time": "11:30am–10pm"
+      },
+      {
+        "days": "Fri",
+        "time": "11:30am–11pm"
+      },
+      {
+        "days": "Sat",
+        "time": "11am–11pm"
+      },
+      {
+        "days": "Sun",
+        "time": "11am–9pm"
+      }
+    ],
+    "notes": "The kitchen closes an hour before the bar.",
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "nine-giant-fermentorium",
+    "name": "Nine Giant Fermentorium",
+    "type": "taphouse",
+    "street": "6111 Ridge Ave",
+    "city": "Cincinnati",
+    "state": "OH",
+    "zip": "45213",
+    "phone": "(513) 366-4550",
+    "website": "https://ninegiant.com/ferm",
+    "hours": [
+      {
+        "days": "Mon–Tue",
+        "time": "Closed"
+      },
+      {
+        "days": "Wed–Thu",
+        "time": "4pm–11pm"
+      },
+      {
+        "days": "Fri–Sat",
+        "time": "4pm–midnight"
+      },
+      {
+        "days": "Sun",
+        "time": "Closed"
+      }
+    ],
+    "notes": "Barrel-aged and small-batch beers and tiki cocktails, around the corner from the Brewpub.",
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "proper-hop",
+    "name": "Proper Hop Taphouse",
+    "type": "taphouse",
+    "street": "587 Atlanta St",
+    "city": "Roswell",
+    "state": "GA",
+    "zip": "30075",
+    "phone": "(678) 226-1484",
+    "website": "https://www.properhoptaphouse.com/",
+    "hours": [
+      {
+        "days": "Mon",
+        "time": "Closed"
+      },
+      {
+        "days": "Tue–Thu",
+        "time": "2pm–10pm"
+      },
+      {
+        "days": "Fri–Sat",
+        "time": "2pm–midnight"
+      },
+      {
+        "days": "Sun",
+        "time": "1pm–8pm"
+      }
+    ],
+    "notes": "Craft beer, wine and tequila cocktails on Roswell’s town square, with regular food pop-ups.",
+    "checkedOn": "2026-12-14"
+  }
 ]

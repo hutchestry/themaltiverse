@@ -72,9 +72,10 @@ const field = 'mt-1 block w-full rounded-lg border-3 border-line bg-surface px-3
     const status = form.querySelector<HTMLElement>('.contact-status')!;
     const button = form.querySelector('button')!;
 
-    // The pop-up asks for this when it opens; a form already on the page is prepared now.
-    form.addEventListener('contact:prepare', () => prepare(form));
-    if (!form.closest('dialog')) prepare(form);
+    // In a pop-up, get the spam check ready when it opens; on a page, right away.
+    const dialog = form.closest('dialog');
+    if (dialog) dialog.addEventListener('modal:open', () => prepare(form));
+    else prepare(form);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

@@ -1,49 +1,12 @@
 ---
 import ContactForm from './ContactForm.astro';
+import Modal from './Modal.astro';
 ---
 
-{/* Opened by any link with data-contact. Without JavaScript, those links go to /contact/. */}
-<dialog
-  id="contact-dialog"
-  aria-labelledby="contact-dialog-title"
-  class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg rounded-xl border-3 border-line bg-white text-ink backdrop:bg-black/70 dark:bg-black"
->
-  <div class="p-6">
-    <div class="flex items-start justify-between gap-4">
-      <h2 id="contact-dialog-title" class="text-2xl font-bold sm:text-3xl">Contact</h2>
-      <button
-        type="button"
-        data-close
-        aria-label="Close"
-        class="-mt-1 -mr-2 cursor-pointer rounded-full p-2 hover:bg-accent hover:text-page"
-      >
-        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18"></path>
-        </svg>
-      </button>
-    </div>
-    <p class="mt-2 mb-6 font-secondary text-xl text-muted">
-      Questions about a recipe, or a place worth adding? Send a message.
-    </p>
-    <ContactForm />
-  </div>
-</dialog>
-
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('#contact-dialog')!;
-  const form = dialog.querySelector('form')!;
-
-  document.addEventListener('click', (event) => {
-    const link = (event.target as Element).closest('[data-contact]');
-    if (!link) return;
-    event.preventDefault();
-    form.dispatchEvent(new Event('contact:prepare'));
-    dialog.showModal();
-  });
-
-  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-  // A click on the dimmed area outside the box closes it. Escape is handled by the browser.
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-</script>
+{/* Opened by links with data-open="contact-dialog". Without JavaScript, they go to /contact/. */}
+<Modal id="contact-dialog" title="Contact">
+  <p class="mt-2 mb-6 font-secondary text-xl text-muted">
+    Questions about a recipe, or a place worth adding? Send a message.
+  </p>
+  <ContactForm />
+</Modal>

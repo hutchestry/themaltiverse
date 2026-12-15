@@ -1,0 +1,54 @@
+---
+// A pop-up box. Any element with data-open="<id>" opens it; the × button, Escape and a
+// click outside the box close it.
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<dialog
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class="modal m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg rounded-xl border-3 border-line bg-white text-ink backdrop:bg-black/70 dark:bg-black"
+>
+  <div class="p-6">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id={`${id}-title`} class="text-2xl font-bold sm:text-3xl">{title}</h2>
+      <button
+        type="button"
+        data-close
+        aria-label="Close"
+        class="-mt-1 -mr-2 shrink-0 cursor-pointer rounded-full p-2 hover:bg-accent hover:text-page"
+      >
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  // One set of listeners for every pop-up on the page.
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const opener = target.closest<HTMLElement>('[data-open]');
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.open!);
+      if (dialog instanceof HTMLDialogElement) {
+        event.preventDefault();
+        // Lets what's inside get ready, such as the contact form's spam check.
+        dialog.dispatchEvent(new Event('modal:open'));
+        dialog.showModal();
+      }
+      return;
+    }
+    const dialog = target.closest('dialog.modal');
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    // The × button, or a click on the dimmed area outside the box.
+    if (target.closest('[data-close]') || target === dialog) dialog.close();
+  });
+</script>
